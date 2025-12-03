@@ -38,7 +38,7 @@ public class Lista {
         }
         
         if(index < 0 || index > size) {
-            throw new IndexOutOfBoundsException("Indice fuera de rango: " + index);
+            throw new IndexOutOfBoundsException("Indice fuera de rango: " +index);
         }
         
         if(index == 0) {

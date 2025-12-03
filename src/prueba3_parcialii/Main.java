@@ -11,7 +11,7 @@ import java.util.Scanner;
  */
 public class Main {
     
-    static Scanner lea = new Scanner(System.in);
+    static Scanner lea = new Scanner(System.in).useDelimiter("\n");
     static Lista lista = new Lista();
     
     public static void main(String[] args) {
@@ -19,13 +19,13 @@ public class Main {
         int opcion;
         
         do {
-            System.out.println("\n=== Menu ===");
-            System.out.println("1. Agregar nodo al final");
-            System.out.println("2. Agregar nodo en posicion especifica");
-            System.out.println("3. Eliminar nodo por codigo");
-            System.out.println("4. Buscar nodo por codigo");
-            System.out.println("5. Imprimir lista");
-            System.out.println("6. Obtener tamanio de la lista");
+            System.out.println("\n=== Menu Principal ===");
+            System.out.println("1. Agregar nodo al final"); // add(Nodo obj)
+            System.out.println("2. Agregar nodo en posicion especifica"); // add(int index, Nodo obj)
+            System.out.println("3. Eliminar nodo por codigo"); // remove(int code)
+            System.out.println("4. Buscar nodo por codigo"); // get(int code)
+            System.out.println("5. Imprimir lista"); // print()
+            System.out.println("6. Obtener tamanio de la lista"); // size()
             System.out.println("7. Salir");
             System.out.print("Por favor, seleccione una opcion: ");
             opcion = lea.nextInt();
@@ -36,7 +36,7 @@ public class Main {
                     int codigo = lea.nextInt();
                     lea.nextLine();
                     System.out.print("Ingrese el nombre: ");
-                    String nombre = lea.nextLine();
+                    String nombre = lea.next();
                     lista.add(new Nodo(codigo, nombre));
                     System.out.println("Nodo agregado exitosamente!");
                     break;
@@ -48,12 +48,12 @@ public class Main {
                     int cod = lea.nextInt();
                     lea.nextLine();
                     System.out.print("Ingrese el nombre: ");
-                    String nom = lea.nextLine();
+                    String nom = lea.next();
                     try {
                         lista.add(index, new Nodo(cod, nom));
                         System.out.println("Nodo insertado exitosamente!");
                     } catch(IndexOutOfBoundsException e) {
-                        System.out.println("Error: " + e.getMessage());
+                        System.out.println("Error: " +e.getMessage());
                     }
                     break;
                     
@@ -72,7 +72,7 @@ public class Main {
                     int codigoBuscar = lea.nextInt();
                     Nodo encontrado = lista.get(codigoBuscar);
                     if(encontrado != null) {
-                        System.out.println("Nodo encontrado: " + encontrado);
+                        System.out.println("Nodo encontrado: " +encontrado);
                     } else {
                         System.out.println("No se ha encontrado el nodo");
                     }
@@ -88,15 +88,15 @@ public class Main {
                     break;
                     
                 case 6:
-                    System.out.println("Tamanio de la lista: " + lista.size());
+                    System.out.println("Tamanio de la lista: " +lista.size());
                     break;
                     
                 case 7:
-                    System.out.println("Saliendo del programa...");
+                    System.out.println("Espere... Saliendo del programa...");
                     break;
                     
                 default:
-                    System.out.println("Opción invalida! Por favor, intente de nuevo");
+                    System.out.println("Opcion invalida! Por favor, intente de nuevo");
             }
         } while(opcion != 7);
         
