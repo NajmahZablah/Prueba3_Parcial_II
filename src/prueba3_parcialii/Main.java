@@ -34,9 +34,8 @@ public class Main {
                 case 1:
                     System.out.print("Ingrese el codigo: ");
                     int codigo = lea.nextInt();
-                    lea.nextLine();
                     System.out.print("Ingrese el nombre: ");
-                    String nombre = lea.next();
+                    String nombre = lea.next().trim();
                     lista.add(new Nodo(codigo, nombre));
                     System.out.println("Nodo agregado exitosamente!");
                     break;
@@ -46,9 +45,8 @@ public class Main {
                     int index = lea.nextInt();
                     System.out.print("Ingrese el codigo: ");
                     int cod = lea.nextInt();
-                    lea.nextLine();
                     System.out.print("Ingrese el nombre: ");
-                    String nom = lea.next();
+                    String nom = lea.next().trim();
                     try {
                         lista.add(index, new Nodo(cod, nom));
                         System.out.println("Nodo insertado exitosamente!");
@@ -81,7 +79,7 @@ public class Main {
                 case 5:
                     System.out.println("\n=== Lista de Nodos ===");
                     if(lista.isEmpty()) {
-                        System.out.println("La lista se encunetra vacia");
+                        System.out.println("La lista se encuentra vacia");
                     } else {
                         lista.print();
                     }
@@ -92,7 +90,7 @@ public class Main {
                     break;
                     
                 case 7:
-                    System.out.println("Espere... Saliendo del programa...");
+                    System.out.println("Nos vemos! :D");
                     break;
                     
                 default:
